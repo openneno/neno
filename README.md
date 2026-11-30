@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://neno.pages.dev/"><b>立即体验</b></a> ·
+  <a href="https://github.com/openneno/neno_desktop/releases/latest">桌面版</a> ·
   <a href="https://github.com/openneno/neno-chrome-plugin">浏览器插件</a> ·
   <a href="#自己部署">自己部署</a>
 </p>
@@ -30,6 +31,7 @@
 - **外观**: 浅色 / 深色 / 跟随系统, 6 种主题色, 适配手机和电脑
 - **备份**: 完整导出所有笔记和图片, 也可以从备份恢复
 - **Notion 同步**: 通过 GitHub Action 把笔记同步到 Notion
+- **桌面版**: Windows / macOS / Linux 原生应用, 与网页版使用同一个笔记仓库, 见 [桌面版](#桌面版)
 
 <p align="center">
   <img src="readmepic/mobile.jpg" alt="手机端: 随手记录、那年今日、分享卡片" />
@@ -45,6 +47,15 @@
 
 > 二维码、同步链接和 neno token 中包含你的 GitHub Token, 请不要分享给他人。
 
+## 桌面版
+
+[NENO Desktop](https://github.com/openneno/neno_desktop) 是用 Go 和 [mygo](https://github.com/egoist/mygo) 原生界面重写的桌面应用。界面直接在 GPU 上绘制, 没有 WebView, 安装包只有十几 MB。笔记格式和同步算法与网页版完全相同, 两边可以同时使用同一个仓库。
+
+- **下载**: 在 [Releases](https://github.com/openneno/neno_desktop/releases/latest) 中下载 Windows 安装包、macOS 磁盘映像或 Linux 的 deb / rpm / tar.gz, 新版本发布后程序会自动提示更新
+- **配置同步**: 在 **设置 → 同步** 中按引导填写 Token, 或粘贴网页版「复制 neno token」/ 同步链接直接导入配置; Token 保存在系统的凭据管理器中
+- **功能**: 网页版的记录、语音输入(Windows)、回顾、分享卡片、备份都可以使用, 另外还有托盘、全局快捷键 `Ctrl+Shift+N` 随时唤出、可隐藏的侧栏
+- **数据互通**: 网页版的「导出备份」文件可以在桌面版导入, 反之亦然
+
 ## 扩展工具
 
 <p align="center">
@@ -55,6 +66,7 @@
 
 | 工具 | 说明 |
 | --- | --- |
+| [桌面版](https://github.com/openneno/neno_desktop) | Windows / macOS / Linux 原生应用, 也可以直接粘贴 neno token 导入配置 |
 | [浏览器插件](https://github.com/openneno/neno-chrome-plugin) | 选中网页文字右键保存、快捷键速记, 保存后可补充想法或撤销 |
 | [neno-cli](https://github.com/openneno/neno-cli) | 在命令行中记录笔记 |
 | [Telegram Bot](https://github.com/openneno/neno-tg) | 通过 [neno Bot](https://t.me/NenoTG_Bot) 发送笔记 |
@@ -91,6 +103,7 @@ pinTags/pinTags.json        标签设置(置顶标签、标签图标)
 
 `audios` 是语音输入保存的录音, 每一项为 `{"key": "<语音 id>", "suffixName": "wav", "duration_ms": 3200, "text": "识别出的原文"}`,
 旧笔记和其他工具写入的笔记可以没有这个字段。
+`source` 记录笔记来自哪里: 网页版为 `web`, 桌面版为 `desktop`。
 
 标签设置文件中, `tags` 是置顶的标签; `icons` 是可选的标签图标, 没有设置图标时不会出现:
 
